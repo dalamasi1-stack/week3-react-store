@@ -1,0 +1,147 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.product-card {
+  background-color: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: 0.3s;
+  min-width: 0;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+}
+
+.product-card h2 {
+  font-size: 18px;
+}
+
+.product-card p {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+.details-panel {
+  background: white;
+  padding: 25px;
+  margin-top: 35px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.details-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.details-content img {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+}
+
+.message {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 22px;
+}
+
+.error {
+  color: red;
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+} 
+
+.product-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  border: none;
+  display: block;
+}
+
+.product-card span {
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.product-card:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.details-panel {
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.details-content {
+  flex-wrap: wrap;
+} 
