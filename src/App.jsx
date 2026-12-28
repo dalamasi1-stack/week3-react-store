@@ -1,12 +1,23 @@
 
 import { useState, useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
+import MainLayout from "./layouts/MainLayout.jsx";
+import Home from "./pages/Home.jsx";
+import ProductDetailsPage from "./pages/ProductDetails.jsx";
+import AddProduct from "./pages/AddProduct.jsx";
+import NotFound from "./pages/NotFound.jsx";
+
 import "./App.css";
 
 function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
@@ -26,74 +37,56 @@ function App() {
       });
   }, []);
 
+  function handleAddProduct(newProduct) {
+    setProducts((prevProducts) => [
+      newProduct,
+      ...prevProducts,
+    ]);
+  }
+
   if (loading) {
     return <div className="message">Loading products...</div>;
   }
 
   if (error) {
-    return <div className="message error">Error: {error}</div>;
+    return (
+      <div className="message error">
+        Error: {error}
+      </div>
+    );
   }
 
   return (
-    <div className="app">
-      <h1 className="main-title">Products Store</h1>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route
+            path="/"
+            element={<Home products={products} />}
+          />
 
-      {products.length === 0 ? (
-        <p>No products found.</p>
-      ) : (
-        <div className="products-grid">
-          {products.map((product) => (
-            <div
-              key={product.id}
-              onClick={() => setSelectedProduct(product)}
-              className="product-card"
-            >
-              <img
-                src={product.thumbnail}
-                alt={product.title}
-                className="product-image"
-              />
+          <Route
+            path="/items/:id"
+            element={
+              <ProductDetailsPage products={products} />
+            }
+          />
 
-              <h2>{product.title}</h2>
-              <p>${product.price}</p>
-            </div>
-          ))}
-        </div>
-      )}
+          <Route
+            path="/add-product"
+            element={
+              <AddProduct onAddProduct={handleAddProduct} />
+            }
+          />
 
-      {selectedProduct && (
-        <div className="details-panel">
-          <div className="details-header">
-            <h2>Product Details</h2>
-
-            <button
-              onClick={() => setSelectedProduct(null)}
-              className="close-button"
-            >
-              Close
-            </button>
-          </div>
-
-          <div className="details-content">
-            <img
-              src={selectedProduct.thumbnail}
-              alt={selectedProduct.title}
-            />
-
-            <div>
-              <h3>{selectedProduct.title}</h3>
-              <p>{selectedProduct.description}</p>
-              <p>Price: ${selectedProduct.price}</p>
-              <p>Category: {selectedProduct.category}</p>
-              <p>Brand: {selectedProduct.brand}</p>
-              <p>Rating: {selectedProduct.rating}</p>
-              <p>Stock: {selectedProduct.stock}</p>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-export default App;
+export default App; 
