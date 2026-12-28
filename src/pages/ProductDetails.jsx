@@ -11,16 +11,27 @@ export default function ProductDetailsPage({ products }) {
 
   if (!product) {
     return (
-      <div className="message">
-        <h2>Product not found</h2>
-        <Link to="/">Back to Products</Link>
+      <div className="text-center py-16">
+        <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          Product not found
+        </h2>
+
+        <Link
+          to="/"
+          className="text-blue-600 font-semibold hover:underline"
+        >
+          Back to Products
+        </Link>
       </div>
     );
   }
 
   return (
-    <div>
-      <Link to="/" className="back-link">
+    <div className="w-full">
+      <Link
+        to="/"
+        className="inline-block mb-6 text-blue-600 font-semibold hover:text-blue-800 hover:underline"
+      >
         ← Back to Products
       </Link>
 
