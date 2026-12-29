@@ -6,7 +6,7 @@ export default function ProductDetailsPage({ products }) {
   const { id } = useParams();
 
   const product = products.find(
-    (item) => item.id === Number(id)
+    (item) => item._id === id
   );
 
   if (!product) {

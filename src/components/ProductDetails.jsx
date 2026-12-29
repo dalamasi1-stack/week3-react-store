@@ -21,8 +21,12 @@ function ProductDetails({ product, onClose }) {
 
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mt-6">
         <img
-          src={product.thumbnail}
+          src={product.image || "https://placehold.co/300x200?text=Product"}
           alt={product.title}
+          onError={(e) => {
+            e.currentTarget.src =
+              "https://placehold.co/300x200?text=Product";
+          }}
           className="w-full md:w-80 h-72 object-contain rounded-xl"
         />
 
@@ -41,18 +45,6 @@ function ProductDetails({ product, onClose }) {
 
           <p className="text-gray-700">
             Category: {product.category}
-          </p>
-
-          <p className="text-gray-700">
-            Brand: {product.brand}
-          </p>
-
-          <p className="text-gray-700">
-            Rating: {product.rating}
-          </p>
-
-          <p className="text-gray-700">
-            Stock: {product.stock}
           </p>
         </div>
       </div>

@@ -10,9 +10,11 @@ export default function AddProduct({ onAddProduct }) {
     price: "",
     description: "",
     category: "",
+    image: "",
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -23,38 +25,56 @@ export default function AddProduct({ onAddProduct }) {
     }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
 
     if (
       !formData.title.trim() ||
       !formData.price ||
       !formData.description.trim() ||
-      !formData.category.trim()
+      !formData.category.trim() ||
+      !formData.image.trim()
     ) {
       setError("Please fill in all fields.");
       return;
     }
 
-    if (Number(formData.price) <= 0) {
-      setError("Price must be greater than zero.");
+    if (Number(formData.price) < 0) {
+      setError("Price cannot be negative.");
       return;
     }
 
-    const newProduct = {
-      id: Date.now(),
-      title: formData.title.trim(),
-      price: Number(formData.price),
-      description: formData.description.trim(),
-      category: formData.category.trim(),
-      brand: "New Brand",
-      rating: 0,
-      stock: 1,
-      thumbnail: "https://placehold.co/300x200?text=New+Product",
-    };
+    try {
+      setLoading(true);
 
-    onAddProduct(newProduct);
-    navigate("/");
+      const response = await fetch("http://localhost:5000/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: formData.title.trim(),
+          price: Number(formData.price),
+          description: formData.description.trim(),
+          category: formData.category.trim(),
+          image: formData.image.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to add product.");
+      }
+
+      onAddProduct(data);
+      navigate("/");
+    } catch (err) {
+      setError(err.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   const inputStyle =
@@ -70,7 +90,6 @@ export default function AddProduct({ onAddProduct }) {
       </h1>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-
         <div>
           <label htmlFor="title" className={labelStyle}>
             Product Name
@@ -94,7 +113,7 @@ export default function AddProduct({ onAddProduct }) {
             id="price"
             type="number"
             name="price"
-            min="0.01"
+            min="0"
             step="0.01"
             value={formData.price}
             onChange={handleChange}
@@ -132,6 +151,22 @@ export default function AddProduct({ onAddProduct }) {
           />
         </div>
 
+        <div>
+          <label htmlFor="image" className={labelStyle}>
+            Image URL
+          </label>
+          <input
+            id="image"
+            type="url"
+            name="image"
+            value={formData.image}
+            onChange={handleChange}
+            placeholder="https://example.com/image.jpg"
+            className={inputStyle}
+            required
+          />
+        </div>
+
         {error && (
           <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
             {error}
@@ -140,9 +175,10 @@ export default function AddProduct({ onAddProduct }) {
 
         <button
           type="submit"
-          className="mt-2 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700 cursor-pointer"
+          disabled={loading}
+          className="mt-2 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700 cursor-pointer disabled:opacity-50"
         >
-          Add Product
+          {loading ? "Adding..." : "Add Product"}
         </button>
       </form>
     </div>
