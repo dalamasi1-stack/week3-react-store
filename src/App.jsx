@@ -20,7 +20,7 @@ function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("https://dummyjson.com/products")
+    fetch("http://localhost:5000/products")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch products");
@@ -28,7 +28,7 @@ function App() {
         return response.json();
       })
       .then((data) => {
-        setProducts(data.products);
+        setProducts(data);
         setLoading(false);
       })
       .catch((err) => {
@@ -89,4 +89,4 @@ function App() {
   );
 }
 
-export default App; 
+export default App;
